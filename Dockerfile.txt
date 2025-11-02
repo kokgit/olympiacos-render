@@ -1,0 +1,10 @@
+# Playwright’s official image with Chrome/FF/WebKit installed
+FROM mcr.microsoft/playwright:v1.46.0-jammy
+
+WORKDIR /app
+COPY package.json ./
+RUN npm ci --omit=dev
+COPY server.js ./
+
+EXPOSE 3000
+CMD ["npm", "start"]
